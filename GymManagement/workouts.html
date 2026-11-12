@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workouts - Gym Management System</title>
+</head>
+<body>
+
+<h1>Gym Management System</h1>
+
+<nav>
+    <a href="index.html">Home</a> |
+    <a href="register.html">Register</a> |
+    <a href="login.html">Login</a> |
+    <a href="membership.html">Membership</a> |
+    <a href="appointments.html">Appointments</a> |
+    <a href="workouts.html">Workouts</a> |
+    <a href="payments.html">Payments</a> |
+    <a href="admin.html">Admin</a>
+</nav>
+
+<hr>
+
+<main>
+<section id="workouts">
+    <h2>Workout Plans</h2>
+
+    <form>
+        <label>Member ID:</label>
+        <input type="number" name="MemberId" required><br>
+
+        <label>Trainer ID:</label>
+        <input type="number" name="TrainerId"><br>
+
+        <label>Plan Name:</label>
+        <input type="text" name="PlanName" required><br>
+
+        <label>Description:</label>
+        <textarea name="Description"></textarea><br>
+
+        <label>Goal:</label>
+        <input type="text" name="Goal"><br>
+
+        <button type="submit">Create Workout Plan</button>
+    </form>
+
+    <h3>Workout Plan Results</h3>
+    <table border="1">
+        <tr>
+            <th>Plan ID</th>
+            <th>Plan Name</th>
+            <th>Goal</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Full Body Strength</td>
+            <td>Muscle Gain</td>
+        </tr>
+    </table>
+</section>
+</main>
+
+</body>
+</html>

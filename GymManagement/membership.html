@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Membership - Gym Management System</title>
+</head>
+<body>
+
+<h1>Gym Management System</h1>
+
+<nav>
+    <a href="index.html">Home</a> |
+    <a href="register.html">Register</a> |
+    <a href="login.html">Login</a> |
+    <a href="membership.html">Membership</a> |
+    <a href="appointments.html">Appointments</a> |
+    <a href="workouts.html">Workouts</a> |
+    <a href="payments.html">Payments</a> |
+    <a href="admin.html">Admin</a>
+</nav>
+
+<hr>
+
+<main>
+<section id="membership">
+    <h2>Membership Management</h2>
+
+    <form>
+        <label>Member ID:</label>
+        <input type="number" name="MemberId" required><br>
+
+        <label>Membership Plan:</label>
+        <select name="PlanId">
+            <option value="1">Basic</option>
+            <option value="2">Premium</option>
+            <option value="3">Elite</option>
+        </select><br>
+
+        <label>Auto Renew:</label>
+        <input type="checkbox" name="AutoRenew"><br>
+
+        <label>Action:</label>
+        <select name="Action">
+            <option>Subscribe</option>
+            <option>Upgrade</option>
+            <option>Renew</option>
+            <option>Cancel</option>
+        </select><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <h3>Membership Results</h3>
+    <table border="1">
+        <tr>
+            <th>Membership ID</th>
+            <th>Member ID</th>
+            <th>Plan</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>101</td>
+            <td>Premium</td>
+            <td>Active</td>
+        </tr>
+    </table>
+</section>
+</main>
+
+</body>
+</html>

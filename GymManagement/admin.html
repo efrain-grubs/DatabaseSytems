@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - Gym Management System</title>
+</head>
+<body>
+
+<h1>Gym Management System</h1>
+
+<nav>
+    <a href="index.html">Home</a> |
+    <a href="register.html">Register</a> |
+    <a href="login.html">Login</a> |
+    <a href="membership.html">Membership</a> |
+    <a href="appointments.html">Appointments</a> |
+    <a href="workouts.html">Workouts</a> |
+    <a href="payments.html">Payments</a> |
+    <a href="admin.html">Admin</a>
+</nav>
+
+<hr>
+
+<main>
+<section id="admin">
+    <h2>Administrator Dashboard</h2>
+
+    <h3>Add Trainer</h3>
+    <form>
+        <label>First Name:</label>
+        <input type="text" name="FirstName" required><br>
+
+        <label>Last Name:</label>
+        <input type="text" name="LastName" required><br>
+
+        <label>Email:</label>
+        <input type="email" name="Email" required><br>
+
+        <label>Phone:</label>
+        <input type="tel" name="Phone"><br>
+
+        <label>Specialization:</label>
+        <input type="text" name="Specialization"><br>
+
+        <button type="submit">Add Trainer</button>
+    </form>
+
+    <h3>Equipment Management</h3>
+    <form>
+        <label>Equipment Name:</label>
+        <input type="text" name="EquipmentName" required><br>
+
+        <label>Equipment Type:</label>
+        <input type="text" name="EquipmentType" required><br>
+
+        <label>Status:</label>
+        <select name="Status">
+            <option>Available</option>
+            <option>In Use</option>
+            <option>Under Maintenance</option>
+        </select><br>
+
+        <button type="submit">Add Equipment</button>
+    </form>
+
+    <h3>Equipment Results</h3>
+    <table border="1">
+        <tr>
+            <th>Equipment ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Treadmill</td>
+            <td>Cardio</td>
+            <td>Available</td>
+        </tr>
+    </table>
+</section>
+</main>
+
+</body>
+</html>

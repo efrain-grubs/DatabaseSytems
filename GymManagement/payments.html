@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payments - Gym Management System</title>
+</head>
+<body>
+
+<h1>Gym Management System</h1>
+
+<nav>
+    <a href="index.html">Home</a> |
+    <a href="register.html">Register</a> |
+    <a href="login.html">Login</a> |
+    <a href="membership.html">Membership</a> |
+    <a href="appointments.html">Appointments</a> |
+    <a href="workouts.html">Workouts</a> |
+    <a href="payments.html">Payments</a> |
+    <a href="admin.html">Admin</a>
+</nav>
+
+<hr>
+
+<main>
+<section id="payments">
+    <h2>Payments</h2>
+
+    <form>
+        <label>Member ID:</label>
+        <input type="number" name="MemberId" required><br>
+
+        <label>Membership ID:</label>
+        <input type="number" name="MembershipId" required><br>
+
+        <label>Amount:</label>
+        <input type="number" name="Amount"
+               step="0.01" required><br>
+
+        <label>Payment Method:</label>
+        <select name="PaymentMethod">
+            <option>Credit Card</option>
+            <option>Debit Card</option>
+            <option>Bank Transfer</option>
+        </select><br>
+
+        <button type="submit">Submit Payment</button>
+    </form>
+
+    <h3>Transaction History</h3>
+    <table border="1">
+        <tr>
+            <th>Transaction ID</th>
+            <th>Amount</th>
+            <th>Payment Method</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>49.99</td>
+            <td>Credit Card</td>
+            <td>Completed</td>
+        </tr>
+    </table>
+</section>
+</main>
+
+</body>
+</html>

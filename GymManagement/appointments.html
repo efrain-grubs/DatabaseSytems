@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Appointments - Gym Management System</title>
+</head>
+<body>
+
+<h1>Gym Management System</h1>
+
+<nav>
+    <a href="index.html">Home</a> |
+    <a href="register.html">Register</a> |
+    <a href="login.html">Login</a> |
+    <a href="membership.html">Membership</a> |
+    <a href="appointments.html">Appointments</a> |
+    <a href="workouts.html">Workouts</a> |
+    <a href="payments.html">Payments</a> |
+    <a href="admin.html">Admin</a>
+</nav>
+
+<hr>
+
+<main>
+<section id="appointments">
+    <h2>Trainer Appointments</h2>
+
+    <form>
+        <label>Member ID:</label>
+        <input type="number" name="MemberId" required><br>
+
+        <label>Trainer ID:</label>
+        <input type="number" name="TrainerId" required><br>
+
+        <label>Appointment Date:</label>
+        <input type="date" name="AppointmentDate" required><br>
+
+        <label>Start Time:</label>
+        <input type="time" name="StartTime" required><br>
+
+        <label>End Time:</label>
+        <input type="time" name="EndTime" required><br>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <h3>Scheduled Appointments</h3>
+    <table border="1">
+        <tr>
+            <th>Appointment ID</th>
+            <th>Trainer ID</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>5</td>
+            <td>2026-11-15</td>
+            <td>Scheduled</td>
+        </tr>
+    </table>
+</section>
+</main>
+
+</body>
+</html>
