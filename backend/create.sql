@@ -1,0 +1,154 @@
+-- MEMBER table
+CREATE TABLE MEMBER (
+MemberId INT PRIMARY KEY,
+FirstName VARCHAR(50),
+LastName VARCHAR(50),
+Email VARCHAR(100),
+Phone VARCHAR(20),
+DateOfBirth DATE,
+Address VARCHAR(100),
+Password VARCHAR(50),
+JoinDate DATE
+);
+-- TRAINER table
+CREATE TABLE TRAINER (
+TrainerId INT PRIMARY KEY,
+FirstName VARCHAR(50),
+LastName VARCHAR(50),
+Email VARCHAR(100),
+Phone VARCHAR(20),
+Specialization VARCHAR(100)
+);
+-- MEMBERSHIP
+PLAN table
+_
+CREATE TABLE MEMBERSHIP
+PlanId INT PRIMARY KEY,
+PlanName VARCHAR(50),
+Description VARCHAR(100),
+MonthlyPrice DECIMAL(8,2),
+DurationMonths INT
+_
+PLAN (
+);
+-- BENEFIT table
+CREATE TABLE BENEFIT (
+BenefitId INT PRIMARY KEY,
+BenefitName VARCHAR(50),
+BenefitDescription VARCHAR(100)
+);
+-- EQUIPMENT
+MODEL table
+_
+CREATE TABLE EQUIPMENT
+_
+MODEL (
+EquipmentName VARCHAR(50) PRIMARY KEY,
+EquipmentType VARCHAR(50)
+);
+-- EQUIPMENT table
+CREATE TABLE EQUIPMENT (
+EquipmentId INT PRIMARY KEY,
+EquipmentName VARCHAR(50),
+Status VARCHAR(30),
+FOREIGN KEY (EquipmentName)
+REFERENCES EQUIPMENT
+_
+MODEL(EquipmentName)
+);
+-- HAS
+BENEFIT table
+_
+CREATE TABLE HAS
+_
+BENEFIT (
+PlanId INT,
+BenefitId INT,
+PRIMARY KEY (PlanId, BenefitId),
+FOREIGN KEY (PlanId)
+REFERENCES MEMBERSHIP
+_
+FOREIGN KEY (BenefitId)
+REFERENCES BENEFIT(BenefitId)
+PLAN(PlanId),
+);
+-- MEMBERSHIP table
+CREATE TABLE MEMBERSHIP (
+MembershipId INT PRIMARY KEY,
+MemberId INT,
+PlanId INT,
+StartDate DATE,
+EndDate DATE,
+Status VARCHAR(30),
+AutoRenew BOOLEAN,
+FOREIGN KEY (MemberId)
+REFERENCES MEMBER(MemberId),
+FOREIGN KEY (PlanId)
+REFERENCES MEMBERSHIP
+_
+PLAN(PlanId)
+);
+-- TRAINER
+APPOINTMENT table
+_
+CREATE TABLE TRAINER
+_
+APPOINTMENT (
+AppointmentId INT PRIMARY KEY,
+MemberId INT,
+TrainerId INT,
+AppointmentDate DATE,
+StartTime TIME,
+EndTime TIME,
+Status VARCHAR(30),
+FOREIGN KEY (MemberId)
+REFERENCES MEMBER(MemberId),
+FOREIGN KEY (TrainerId)
+REFERENCES TRAINER(TrainerId)
+);
+-- WORKOUT
+PLAN table
+_
+CREATE TABLE WORKOUT
+_
+PLAN (
+WorkoutPlanId INT PRIMARY KEY,
+MemberId INT,
+TrainerId INT,
+PlanName VARCHAR(50),
+Description VARCHAR(100),
+CreatedDate DATE,
+Goal VARCHAR(100),
+FOREIGN KEY (MemberId)
+REFERENCES MEMBER(MemberId),
+FOREIGN KEY (TrainerId)
+REFERENCES TRAINER(TrainerId)
+);
+-- EQUIPMENT
+USAGE table
+_
+CREATE TABLE EQUIPMENT
+_
+USAGE (
+UsageId INT PRIMARY KEY,
+MemberId INT,
+EquipmentId INT,
+UsageDate DATE,
+StartTime TIME,
+EndTime TIME,
+FOREIGN KEY (MemberId)
+REFERENCES MEMBER(MemberId),
+FOREIGN KEY (EquipmentId)
+REFERENCES EQUIPMENT(EquipmentId)
+);
+-- TRANSACTION table
+CREATE TABLE `TRANSACTION` (
+TransactionId INT PRIMARY KEY,
+MembershipId INT,
+Amount DECIMAL(8,2),
+TransactionDate DATE,
+PaymentMethod VARCHAR(30),
+PaymentStatus VARCHAR(30),
+FOREIGN KEY (MembershipId)
+REFERENCES MEMBERSHIP(MembershipId)
+);
