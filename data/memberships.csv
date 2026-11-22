@@ -1,0 +1,3 @@
+MembershipId,MemberId,PlanId,StartDate,EndDate,Status,AutoRenew
+1,101,2,2026-11-01,2026-12-01,Active,1
+2,102,1,2026-11-05,2026-12-05,Active,0

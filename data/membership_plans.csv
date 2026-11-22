@@ -1,0 +1,4 @@
+PlanId,PlanName,Description,MonthlyPrice,DurationMonths
+1,Basic,Gym floor access,29.99,1
+2,Premium,Gym floor and group classes,49.99,1
+3,Elite,Premium access and training,79.99,1
