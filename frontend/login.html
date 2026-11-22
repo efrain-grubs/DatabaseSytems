@@ -26,7 +26,7 @@
 <section id="login">
     <h2>Member Login</h2>
 
-    <form>
+    <form action="/backend/login.php" method="post">
         <label>Email:</label>
         <input type="email" name="Email" required><br>
 
@@ -35,8 +35,29 @@
 
         <button type="submit">Login</button>
     </form>
+    <p id="login-message" role="status"></p>
 </section>
 </main>
+
+<script>
+const form = document.querySelector('#login form');
+const message = document.querySelector('#login-message');
+
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form)
+        });
+        const result = await response.json();
+        message.textContent = result.message;
+    } catch {
+        message.textContent = 'Could not complete login.';
+    }
+});
+</script>
 
 </body>
 </html>

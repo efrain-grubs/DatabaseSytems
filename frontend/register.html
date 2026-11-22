@@ -26,7 +26,7 @@
 <section id="register">
     <h2>Member Registration</h2>
 
-    <form>
+    <form action="/backend/register.php" method="post">
         <label>First Name:</label>
         <input type="text" name="FirstName" required><br>
 
@@ -46,12 +46,36 @@
         <input type="text" name="Address"><br>
 
         <label>Password:</label>
-        <input type="password" name="Password" required><br>
+        <input type="password" name="Password" minlength="8" maxlength="72" autocomplete="new-password" required><br>
 
         <button type="submit">Register</button>
     </form>
+    <p id="registration-message" role="status"></p>
 </section>
 </main>
+
+<script>
+const form = document.querySelector('#register form');
+const message = document.querySelector('#registration-message');
+
+form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form)
+        });
+        const result = await response.json();
+        message.textContent = result.message;
+        if (response.ok) {
+            form.reset();
+        }
+    } catch {
+        message.textContent = 'Could not complete registration.';
+    }
+});
+</script>
 
 </body>
 </html>
