@@ -27,60 +27,63 @@
     <h2>Administrator Dashboard</h2>
 
     <h3>Add Trainer</h3>
-    <form>
-        <label>First Name:</label>
-        <input type="text" name="FirstName" required><br>
+    <form action="/backend/admin.php" method="post">
+        <fieldset disabled>
+            <input type="hidden" name="Action" value="AddTrainer">
+            <label>First Name:</label>
+            <input type="text" name="FirstName" required><br>
 
-        <label>Last Name:</label>
-        <input type="text" name="LastName" required><br>
+            <label>Last Name:</label>
+            <input type="text" name="LastName" required><br>
 
-        <label>Email:</label>
-        <input type="email" name="Email" required><br>
+            <label>Email:</label>
+            <input type="email" name="Email" required><br>
 
-        <label>Phone:</label>
-        <input type="tel" name="Phone"><br>
+            <label>Phone:</label>
+            <input type="tel" name="Phone"><br>
 
-        <label>Specialization:</label>
-        <input type="text" name="Specialization"><br>
+            <label>Specialization:</label>
+            <input type="text" name="Specialization"><br>
 
-        <button type="submit">Add Trainer</button>
+            <button type="submit">Add Trainer</button>
+        </fieldset>
     </form>
 
     <h3>Equipment Management</h3>
-    <form>
-        <label>Equipment Name:</label>
-        <input type="text" name="EquipmentName" required><br>
+    <form action="/backend/admin.php" method="post">
+        <fieldset disabled>
+            <input type="hidden" name="Action" value="AddEquipment">
+            <label>Equipment Name:</label>
+            <input type="text" name="EquipmentName" required><br>
 
-        <label>Equipment Type:</label>
-        <input type="text" name="EquipmentType" required><br>
+            <label>Equipment Type:</label>
+            <input type="text" name="EquipmentType" required><br>
 
-        <label>Status:</label>
-        <select name="Status">
-            <option>Available</option>
-            <option>In Use</option>
-            <option>Under Maintenance</option>
-        </select><br>
+            <label>Status:</label>
+            <select name="Status">
+                <option>Available</option>
+                <option>In Use</option>
+                <option>Under Maintenance</option>
+            </select><br>
 
-        <button type="submit">Add Equipment</button>
+            <button type="submit">Add Equipment</button>
+        </fieldset>
     </form>
+    <p id="admin-message" role="status"></p>
 
     <h3>Equipment Results</h3>
     <table border="1">
-        <tr>
+        <thead><tr>
             <th>Equipment ID</th>
             <th>Name</th>
             <th>Type</th>
             <th>Status</th>
-        </tr>
-        <tr>
-            <td>1</td>
-            <td>Treadmill</td>
-            <td>Cardio</td>
-            <td>Available</td>
-        </tr>
+        </tr></thead>
+        <tbody></tbody>
     </table>
 </section>
 </main>
 
+<script src="admin.js"></script>
 </body>
 </html>

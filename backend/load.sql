@@ -4,7 +4,8 @@ LOAD DATA LOCAL INFILE 'data/members.csv'
 INTO TABLE MEMBER
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '"'
 LINES TERMINATED BY '\n'
-IGNORE 1 LINES;
+IGNORE 1 LINES
+(MemberId, FirstName, LastName, Email, Phone, DateOfBirth, Address, Password, JoinDate);
 
 LOAD DATA LOCAL INFILE 'data/trainers.csv'
 INTO TABLE TRAINER

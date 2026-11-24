@@ -26,48 +26,40 @@
 <section id="membership">
     <h2>Membership Management</h2>
 
-    <form>
-        <label>Member ID:</label>
-        <input type="number" name="MemberId" required><br>
-
-        <label>Membership Plan:</label>
-        <select name="PlanId">
-            <option value="1">Basic</option>
-            <option value="2">Premium</option>
-            <option value="3">Elite</option>
-        </select><br>
-
-        <label>Auto Renew:</label>
-        <input type="checkbox" name="AutoRenew"><br>
-
-        <label>Action:</label>
-        <select name="Action">
-            <option>Subscribe</option>
-            <option>Upgrade</option>
-            <option>Renew</option>
-            <option>Cancel</option>
-        </select><br>
-
-        <button type="submit">Submit</button>
+    <form action="/backend/membership.php" method="post">
+        <fieldset disabled>
+            <label>Action
+                <select name="Action">
+                    <option>Subscribe</option>
+                    <option>Upgrade</option>
+                    <option>Renew</option>
+                    <option>Cancel</option>
+                </select>
+            </label><br>
+            <label>Membership Plan
+                <select name="PlanId" required></select>
+            </label><br>
+            <label><input type="checkbox" name="AutoRenew"> Auto Renew</label><br>
+            <button type="submit">Submit</button>
+        </fieldset>
     </form>
+    <p id="membership-message" role="status"></p>
 
     <h3>Membership Results</h3>
     <table border="1">
-        <tr>
+        <thead><tr>
             <th>Membership ID</th>
-            <th>Member ID</th>
             <th>Plan</th>
             <th>Status</th>
-        </tr>
-        <tr>
-            <td>1</td>
-            <td>101</td>
-            <td>Premium</td>
-            <td>Active</td>
-        </tr>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Auto Renew</th>
+        </tr></thead>
+        <tbody></tbody>
     </table>
 </section>
 </main>
 
+<script src="membership.js"></script>
 </body>
 </html>

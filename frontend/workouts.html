@@ -26,40 +26,32 @@
 <section id="workouts">
     <h2>Workout Plans</h2>
 
-    <form>
-        <label>Member ID:</label>
-        <input type="number" name="MemberId" required><br>
-
-        <label>Trainer ID:</label>
-        <input type="number" name="TrainerId"><br>
-
-        <label>Plan Name:</label>
-        <input type="text" name="PlanName" required><br>
-
-        <label>Description:</label>
-        <textarea name="Description"></textarea><br>
-
-        <label>Goal:</label>
-        <input type="text" name="Goal"><br>
-
-        <button type="submit">Create Workout Plan</button>
+    <form action="/backend/workouts.php" method="post">
+        <fieldset disabled>
+            <label>Trainer <select name="TrainerId"><option value="">No trainer</option></select></label><br>
+            <label>Plan Name <input name="PlanName" maxlength="50" required></label><br>
+            <label>Description <textarea name="Description" maxlength="100"></textarea></label><br>
+            <label>Goal <input name="Goal" maxlength="100"></label><br>
+            <button type="submit">Create Workout Plan</button>
+        </fieldset>
     </form>
+    <p id="workout-message" role="status"></p>
 
     <h3>Workout Plan Results</h3>
     <table border="1">
-        <tr>
+        <thead><tr>
             <th>Plan ID</th>
             <th>Plan Name</th>
+            <th>Description</th>
             <th>Goal</th>
-        </tr>
-        <tr>
-            <td>1</td>
-            <td>Full Body Strength</td>
-            <td>Muscle Gain</td>
-        </tr>
+            <th>Trainer</th>
+            <th>Created</th>
+        </tr></thead>
+        <tbody></tbody>
     </table>
 </section>
 </main>
 
+<script src="workouts.js"></script>
 </body>
 </html>

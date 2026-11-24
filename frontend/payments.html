@@ -26,44 +26,38 @@
 <section id="payments">
     <h2>Payments</h2>
 
-    <form>
-        <label>Member ID:</label>
-        <input type="number" name="MemberId" required><br>
-
-        <label>Membership ID:</label>
-        <input type="number" name="MembershipId" required><br>
-
-        <label>Amount:</label>
-        <input type="number" name="Amount"
-               step="0.01" required><br>
-
-        <label>Payment Method:</label>
-        <select name="PaymentMethod">
-            <option>Credit Card</option>
-            <option>Debit Card</option>
-            <option>Bank Transfer</option>
-        </select><br>
-
-        <button type="submit">Submit Payment</button>
+    <p>Test payments are recorded without charging a card or bank account.</p>
+    <form action="/backend/payments.php" method="post">
+        <fieldset disabled>
+            <label>Membership <select name="MembershipId" required></select></label><br>
+            <label>Amount ($) <input type="number" name="Amount" min="0.01" max="999999.99" step="0.01" required></label><br>
+            <label>Payment Method
+                <select name="PaymentMethod">
+                    <option>Credit Card</option>
+                    <option>Debit Card</option>
+                    <option>Bank Transfer</option>
+                </select>
+            </label><br>
+            <button type="submit">Record Test Payment</button>
+        </fieldset>
     </form>
+    <p id="payment-message" role="status"></p>
 
     <h3>Transaction History</h3>
     <table border="1">
-        <tr>
+        <thead><tr>
             <th>Transaction ID</th>
-            <th>Amount</th>
+            <th>Membership ID</th>
+            <th>Amount ($)</th>
+            <th>Date</th>
             <th>Payment Method</th>
             <th>Status</th>
-        </tr>
-        <tr>
-            <td>1</td>
-            <td>49.99</td>
-            <td>Credit Card</td>
-            <td>Completed</td>
-        </tr>
+        </tr></thead>
+        <tbody></tbody>
     </table>
 </section>
 </main>
 
+<script src="payments.js"></script>
 </body>
 </html>

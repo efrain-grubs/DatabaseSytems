@@ -11,6 +11,31 @@ if ($path === '/backend/register.php') {
     return true;
 }
 
+if ($path === '/backend/membership.php') {
+    require __DIR__ . '/membership.php';
+    return true;
+}
+
+if ($path === '/backend/appointments.php') {
+    require __DIR__ . '/appointments.php';
+    return true;
+}
+
+if ($path === '/backend/workouts.php') {
+    require __DIR__ . '/workouts.php';
+    return true;
+}
+
+if ($path === '/backend/payments.php') {
+    require __DIR__ . '/payments.php';
+    return true;
+}
+
+if ($path === '/backend/admin.php') {
+    require __DIR__ . '/admin.php';
+    return true;
+}
+
 $frontend = realpath(__DIR__ . '/../frontend');
 $file = realpath($frontend . rawurldecode($path === '/' ? '/index.html' : $path));
 if ($file && str_starts_with($file, $frontend . DIRECTORY_SEPARATOR) && is_file($file)) {
