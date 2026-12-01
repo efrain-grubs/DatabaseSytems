@@ -36,6 +36,20 @@ try {
         appointmentResponse(403, ['message' => 'Reload the page and try again.']);
     }
 
+    if (($_POST['Action'] ?? '') === 'Delete') {
+        $appointmentId = filter_var($_POST['AppointmentId'] ?? '', FILTER_VALIDATE_INT);
+        if (!$appointmentId) {
+            appointmentResponse(422, ['message' => 'Choose an appointment to delete.']);
+        }
+        // MemberId in the WHERE clause stops members from deleting other members' appointments.
+        $delete = $db->prepare('DELETE FROM TRAINER_APPOINTMENT WHERE AppointmentId = ? AND MemberId = ?');
+        $delete->execute([$appointmentId, $memberId]);
+        if (!$delete->rowCount()) {
+            appointmentResponse(404, ['message' => 'That appointment was not found.']);
+        }
+        appointmentResponse(200, ['message' => 'Appointment deleted.']);
+    }
+
     $trainerId = filter_var($_POST['TrainerId'] ?? '', FILTER_VALIDATE_INT);
     $date = $_POST['AppointmentDate'] ?? '';
     $start = $_POST['StartTime'] ?? '';

@@ -4,20 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin - Gym Management System</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <h1>Gym Management System</h1>
 
 <nav>
-    <a href="index.html">Home</a> |
-    <a href="register.html">Register</a> |
-    <a href="login.html">Login</a> |
-    <a href="membership.html">Membership</a> |
-    <a href="appointments.html">Appointments</a> |
-    <a href="workouts.html">Workouts</a> |
-    <a href="payments.html">Payments</a> |
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="membership.html">Membership</a>
+    <a href="appointments.html">Appointments</a>
+    <a href="workouts.html">Workouts</a>
+    <a href="payments.html">Payments</a>
     <a href="admin.html">Admin</a>
+    <button type="button" id="logout" class="link">Logout</button>
 </nav>
 
 <hr>
@@ -72,17 +74,54 @@
     <p id="admin-message" role="status"></p>
 
     <h3>Equipment Results</h3>
-    <table border="1">
+    <p class="hint">Change a status to update it, or delete equipment that has no usage history.</p>
+    <table>
         <thead><tr>
             <th>Equipment ID</th>
             <th>Name</th>
             <th>Type</th>
             <th>Status</th>
+            <th>Actions</th>
         </tr></thead>
-        <tbody></tbody>
+        <tbody id="equipment-results"></tbody>
+    </table>
+
+    <h2>Reports</h2>
+
+    <h3>Revenue by Membership Plan</h3>
+    <table>
+        <thead><tr>
+            <th>Plan</th>
+            <th>Memberships</th>
+            <th>Payments</th>
+            <th>Total Revenue</th>
+        </tr></thead>
+        <tbody id="report-revenue"></tbody>
+    </table>
+
+    <h3>Appointments per Trainer</h3>
+    <table>
+        <thead><tr>
+            <th>Trainer</th>
+            <th>Specialization</th>
+            <th>Total Appointments</th>
+            <th>Scheduled</th>
+        </tr></thead>
+        <tbody id="report-trainers"></tbody>
+    </table>
+
+    <h3>Equipment by Status</h3>
+    <table>
+        <thead><tr>
+            <th>Status</th>
+            <th>Count</th>
+        </tr></thead>
+        <tbody id="report-equipment"></tbody>
     </table>
 </section>
 </main>
+
+<script src="common.js"></script>
 
 <script src="admin.js"></script>
 </body>

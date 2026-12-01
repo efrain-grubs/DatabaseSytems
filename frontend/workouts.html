@@ -4,20 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Workouts - Gym Management System</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <h1>Gym Management System</h1>
 
 <nav>
-    <a href="index.html">Home</a> |
-    <a href="register.html">Register</a> |
-    <a href="login.html">Login</a> |
-    <a href="membership.html">Membership</a> |
-    <a href="appointments.html">Appointments</a> |
-    <a href="workouts.html">Workouts</a> |
-    <a href="payments.html">Payments</a> |
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="membership.html">Membership</a>
+    <a href="appointments.html">Appointments</a>
+    <a href="workouts.html">Workouts</a>
+    <a href="payments.html">Payments</a>
     <a href="admin.html">Admin</a>
+    <button type="button" id="logout" class="link">Logout</button>
 </nav>
 
 <hr>
@@ -38,7 +40,7 @@
     <p id="workout-message" role="status"></p>
 
     <h3>Workout Plan Results</h3>
-    <table border="1">
+    <table>
         <thead><tr>
             <th>Plan ID</th>
             <th>Plan Name</th>
@@ -46,11 +48,14 @@
             <th>Goal</th>
             <th>Trainer</th>
             <th>Created</th>
+            <th>Actions</th>
         </tr></thead>
         <tbody></tbody>
     </table>
 </section>
 </main>
+
+<script src="common.js"></script>
 
 <script src="workouts.js"></script>
 </body>

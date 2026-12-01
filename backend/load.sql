@@ -5,7 +5,7 @@ INTO TABLE MEMBER
 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' ESCAPED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 LINES
-(MemberId, FirstName, LastName, Email, Phone, DateOfBirth, Address, Password, JoinDate);
+(MemberId, FirstName, LastName, Email, Phone, DateOfBirth, Address, Password, JoinDate, IsAdmin);
 
 LOAD DATA LOCAL INFILE 'data/trainers.csv'
 INTO TABLE TRAINER

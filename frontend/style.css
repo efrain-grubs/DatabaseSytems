@@ -1,0 +1,168 @@
+/* Shared styles for every page of the Gym Management System. */
+:root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --text: #1f2933;
+    --muted: #616e7c;
+    --border: #d9e2ec;
+    --accent: #1f6feb;
+    --accent-dark: #1858c4;
+    --danger: #c62828;
+    --nav: #102a43;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+}
+
+h1 {
+    margin: 0;
+    padding: 1rem;
+    font-size: 1.4rem;
+    color: #fff;
+    background: var(--nav);
+}
+
+/* Navigation bar */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    background: #243b53;
+}
+nav a, nav button.link {
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    color: #d9e2ec;
+    text-decoration: none;
+    font: inherit;
+}
+nav a:hover, nav button.link:hover { background: #334e68; color: #fff; }
+nav a[aria-current="page"] { background: var(--accent); color: #fff; }
+nav button.link {
+    margin: 0 0 0 auto;
+    border: 1px solid #486581;
+    background: transparent;
+    cursor: pointer;
+}
+hr { display: none; }
+
+/* Page content */
+main {
+    max-width: 960px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+section {
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+h2 { margin-top: 0; }
+h3 { margin-top: 2rem; }
+section h2 + h3 { margin-top: 0.5rem; }
+section h2:not(:first-child) {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
+.hint { color: var(--muted); font-size: 0.9rem; }
+
+/* Forms */
+form { max-width: 28rem; }
+form br { display: none; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+fieldset[disabled] { opacity: 0.6; }
+label { display: block; margin-top: 0.75rem; font-weight: 600; }
+input, select, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.5rem 0.6rem;
+    font: inherit;
+    font-weight: 400;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid #bcccdc;
+    border-radius: 6px;
+}
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+input[type="checkbox"] { display: inline; width: auto; margin-right: 0.4rem; }
+input:user-invalid { border-color: var(--danger); }
+textarea { min-height: 4.5rem; resize: vertical; }
+
+button {
+    margin-top: 1rem;
+    padding: 0.55rem 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+button:hover { background: var(--accent-dark); }
+button:disabled { cursor: not-allowed; }
+button.small {
+    margin: 0;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.85rem;
+    background: var(--danger);
+}
+button.small:hover { background: #a61f1f; }
+
+/* Status messages */
+[role="status"]:not(:empty) {
+    margin: 1rem 0 0;
+    padding: 0.6rem 0.8rem;
+    background: #e8f1ff;
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+}
+
+/* Tables */
+table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+th, td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+th { font-size: 0.85rem; color: var(--muted); background: #f0f4f8; }
+tbody tr:hover { background: #f8fafc; }
+td select { width: auto; margin: 0; padding: 0.25rem 0.4rem; }
+tbody:empty::after {
+    content: "No records yet.";
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: var(--muted);
+}
+
+/* Home page links */
+main ul { padding-left: 1.25rem; }
+main li { margin: 0.25rem 0; }
+main li a { color: var(--accent); }
+
+@media (max-width: 600px) {
+    section { padding: 1rem; }
+    nav button.link { margin-left: 0; }
+}

@@ -1,0 +1,4 @@
+# Keep LF endings so MySQL LOAD DATA (LINES TERMINATED BY 
+) does not store a trailing .
+*.csv text eol=lf
+*.sql text eol=lf

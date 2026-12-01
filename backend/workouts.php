@@ -34,6 +34,20 @@ try {
         workoutResponse(403, ['message' => 'Reload the page and try again.']);
     }
 
+    if (($_POST['Action'] ?? '') === 'Delete') {
+        $planId = filter_var($_POST['WorkoutPlanId'] ?? '', FILTER_VALIDATE_INT);
+        if (!$planId) {
+            workoutResponse(422, ['message' => 'Choose a workout plan to delete.']);
+        }
+        // MemberId in the WHERE clause stops members from deleting other members' plans.
+        $delete = $db->prepare('DELETE FROM WORKOUT_PLAN WHERE WorkoutPlanId = ? AND MemberId = ?');
+        $delete->execute([$planId, $memberId]);
+        if (!$delete->rowCount()) {
+            workoutResponse(404, ['message' => 'That workout plan was not found.']);
+        }
+        workoutResponse(200, ['message' => 'Workout plan deleted.']);
+    }
+
     $fields = [];
     foreach (['PlanName' => 50, 'Description' => 100, 'Goal' => 100] as $name => $limit) {
         $value = $_POST[$name] ?? '';

@@ -1,3 +1,4 @@
-MemberId,FirstName,LastName,Email,Phone,DateOfBirth,Address,Password,JoinDate
-101,Maya,Chen,maya@example.test,555-0101,1994-04-12,"101 Demo Lane",$2y$12$SHIOJoRMDZd2y1gzQXnrdun7ZfGJ4Uw.CUdL7BfDBhxH1Ma634pDe,2026-10-01
-102,Leo,Ortiz,leo@example.test,555-0102,1998-08-03,"102 Demo Lane",$2y$12$/XWTulV0NQrHscAoY6SrcuXl5Cy20E1hbSPi7oMM7Q11b4jMyQ1.m,2026-10-05
+MemberId,FirstName,LastName,Email,Phone,DateOfBirth,Address,Password,JoinDate,IsAdmin
+101,Maya,Chen,maya@example.test,555-0101,1994-04-12,"101 Demo Lane",$2y$12$SHIOJoRMDZd2y1gzQXnrdun7ZfGJ4Uw.CUdL7BfDBhxH1Ma634pDe,2026-10-01,0
+102,Leo,Ortiz,leo@example.test,555-0102,1998-08-03,"102 Demo Lane",$2y$12$/XWTulV0NQrHscAoY6SrcuXl5Cy20E1hbSPi7oMM7Q11b4jMyQ1.m,2026-10-05,0
+103,Admin,Demo,admin@example.test,555-0100,1990-01-01,"1 Gym Plaza",$2y$12$C1SfuCBN7HZ17fJpAyHk1Ou8LpxmTdSNfKI7P5IyTGPL.AoAmeZMG,2026-09-01,1

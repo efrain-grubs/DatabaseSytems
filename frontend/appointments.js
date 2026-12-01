@@ -30,6 +30,7 @@ async function loadAppointments() {
             item.AppointmentDate, item.StartTime, item.EndTime, item.Status]) {
             row.insertCell().textContent = value ?? '';
         }
+        row.insertCell().append(actionButton('Delete', () => deleteAppointment(item.AppointmentId)));
     }
     if (!data.trainers.length) {
         message.textContent = 'No trainers are available.';
@@ -45,6 +46,20 @@ async function whileLoading(task) {
     } finally {
         fields.disabled = !token || !trainer.options.length;
     }
+}
+
+function deleteAppointment(id) {
+    if (!confirm('Delete appointment #' + id + '?')) {
+        return;
+    }
+    const body = new FormData();
+    body.set('Action', 'Delete');
+    body.set('AppointmentId', id);
+    whileLoading(async () => {
+        const data = await request({method: 'POST', headers: {'X-Appointment-Token': token}, body});
+        message.textContent = data.message;
+        await loadAppointments();
+    });
 }
 
 form.addEventListener('submit', event => {

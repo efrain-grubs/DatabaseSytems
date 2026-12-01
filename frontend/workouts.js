@@ -32,6 +32,7 @@ async function loadPlans() {
             trainerName(plan), plan.CreatedDate]) {
             row.insertCell().textContent = value ?? '';
         }
+        row.insertCell().append(actionButton('Delete', () => deletePlan(plan.WorkoutPlanId)));
     }
 }
 
@@ -44,6 +45,20 @@ async function whileLoading(task) {
     } finally {
         fields.disabled = !token;
     }
+}
+
+function deletePlan(id) {
+    if (!confirm('Delete workout plan #' + id + '?')) {
+        return;
+    }
+    const body = new FormData();
+    body.set('Action', 'Delete');
+    body.set('WorkoutPlanId', id);
+    whileLoading(async () => {
+        const data = await request({method: 'POST', headers: {'X-Workout-Token': token}, body});
+        message.textContent = data.message;
+        await loadPlans();
+    });
 }
 
 form.addEventListener('submit', event => {
