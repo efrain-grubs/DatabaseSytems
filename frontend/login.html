@@ -19,7 +19,7 @@
     <a href="workouts.html">Workouts</a>
     <a href="payments.html">Payments</a>
     <a href="admin.html">Admin</a>
-    <button type="button" id="logout" class="link">Logout</button>
+    <button type="button" id="logout" class="link" hidden>Logout</button>
 </nav>
 
 <hr>
@@ -57,6 +57,7 @@ form.addEventListener('submit', async (event) => {
         });
         const result = await response.json();
         message.textContent = result.message;
+        refreshSession();
     } catch {
         message.textContent = 'Could not complete login.';
     }

@@ -10,6 +10,17 @@ function actionButton(label, onClick) {
     return button;
 }
 
+// Shows the Logout button only while someone is logged in.
+async function refreshSession() {
+    const logout = document.querySelector('#logout');
+    try {
+        const response = await fetch('/backend/session.php');
+        logout.hidden = !(await response.json()).loggedIn;
+    } catch {
+        logout.hidden = true;
+    }
+}
+
 (() => {
     const page = location.pathname.split('/').pop() || 'index.html';
     for (const link of document.querySelectorAll('nav a')) {
@@ -26,4 +37,5 @@ function actionButton(label, onClick) {
             location.href = 'login.html';
         }
     });
+    refreshSession();
 })();

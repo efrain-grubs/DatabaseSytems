@@ -4,7 +4,7 @@
 // API requests go to the matching backend script; everything else is served from frontend/.
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-$endpoints = ['login', 'logout', 'register', 'membership', 'appointments', 'workouts', 'payments', 'admin'];
+$endpoints = ['login', 'logout', 'session', 'register', 'membership', 'appointments', 'workouts', 'payments', 'admin'];
 foreach ($endpoints as $endpoint) {
     if ($path === "/backend/$endpoint.php") {
         require __DIR__ . "/$endpoint.php";
